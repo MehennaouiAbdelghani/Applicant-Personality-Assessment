@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="personality_test_question_view_tree" model="ir.ui.view">
+        <field name="name">personality.test.question.view.tree</field>
+        <field name="model">personality.test.question</field>
+        <field name="arch" type="xml">
+            <tree string="Test Questions" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="dimension"/>
+                <field name="reverse_scored"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="personality_test_question_view_form" model="ir.ui.view">
+        <field name="name">personality.test.question.view.form</field>
+        <field name="model">personality.test.question</field>
+        <field name="arch" type="xml">
+            <form string="Test Question">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="E.g. I am the life of the party."/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="dimension"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="reverse_scored"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="personality_test_question_action" model="ir.actions.act_window">
+        <field name="name">Test Questions</field>
+        <field name="res_model">personality.test.question</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create the first personality test question!
+            </p>
+            <p>
+                Add questions for the Big Five personality dimensions: Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism.
+            </p>
+        </field>
+    </record>
+</odoo>

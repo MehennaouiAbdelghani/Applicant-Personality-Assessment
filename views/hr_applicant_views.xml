@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_applicant_view_form_personality" model="ir.ui.view">
+        <field name="name">hr.applicant.view.form.personality</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_personality_tests" type="object" class="oe_stat_button" icon="fa-user-md" invisible="personality_test_count == 0">
+                    <field name="personality_test_count" widget="statinfo" string="Personality Tests"/>
+                </button>
+            </div>
+            
+            <header position="inside">
+                <button name="action_send_personality_test" string="Send Personality Test" type="object" class="oe_highlight"/>
+            </header>
+
+            <page name="application_summary" position="before">
+                <page name="personality_assessment" string="Personality Assessment">
+                    <group>
+                        <group name="personality_summary" string="Overview">
+                            <field name="latest_personality_score" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <field name="personality_test_ids" readonly="1">
+                        <tree limit="5">
+                            <field name="test_date"/>
+                            <field name="overall_score" widget="progressbar"/>
+                            <field name="state" widget="badge" decoration-info="state == 'submitted'" decoration-success="state == 'validated'"/>
+                        </tree>
+                    </field>
+                </page>
+            </page>
+        </field>
+    </record>
+</odoo>

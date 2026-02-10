@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="personality_test_page" name="Personality Test Page">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty bg-light pb64">
+                <div class="container mt-5">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="card shadow border-0 personality-test-card">
+                                <div class="card-header bg-primary text-white py-4 text-center border-0 rounded-top">
+                                    <h2 class="mb-0">Personality Assessment</h2>
+                                    <p class="mb-0 mt-2 opacity-75">Tell us a bit about yourself, <t t-esc="applicant.partner_name or applicant.name"/></p>
+                                </div>
+                                <div class="card-body p-4 p-md-5">
+                                    <div class="test-instructions mb-4 text-muted">
+                                        <p>Please rate each of the following statements based on how much you agree or disagree with them. There are no right or wrong answers—be as honest as possible.</p>
+                                        <ul class="list-inline text-center d-flex justify-content-between px-md-5 mt-4">
+                                            <li class="list-inline-item mx-0">1<br/><small>Strongly Disagree</small></li>
+                                            <li class="list-inline-item mx-0">2<br/><small>Disagree</small></li>
+                                            <li class="list-inline-item mx-0">3<br/><small>Neutral</small></li>
+                                            <li class="list-inline-item mx-0">4<br/><small>Agree</small></li>
+                                            <li class="list-inline-item mx-0">5<br/><small>Strongly Agree</small></li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <div class="text-muted small">Progress</div>
+                                        <div id="personality_timer" class="badge bg-danger p-2 fs-6">
+                                            <i class="fa fa-clock-o mr-1"></i> Time Remaining: <span id="timer_display">15:00</span>
+                                        </div>
+                                    </div>
+                                    <div class="progress mb-5" style="height: 10px;">
+                                        <div id="personality_progress" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+
+                                    <form action="/personality-test/submit" method="post" id="personality_test_form">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <input type="hidden" name="token" t-att-value="test_result.token"/>
+
+                                        <t t-set="q_count" t-value="len(questions)"/>
+                                        <t t-foreach="questions" t-as="question">
+                                            <div class="question-block mb-5 pb-4 border-bottom" t-att-data-qid="question.id">
+                                                <h5 class="mb-4"><span t-esc="question_index + 1"/>. <t t-esc="question.name"/></h5>
+                                                <div class="rating-group d-flex justify-content-between px-md-5">
+                                                    <t t-foreach="range(1, 6)" t-as="score">
+                                                        <div class="form-check form-check-inline text-center flex-column m-0">
+                                                            <input class="form-check-input personality-score-input" type="radio" 
+                                                                   t-att-name="'question_%s' % question.id" 
+                                                                   t-att-id="'q%s_s%s' % (question.id, score)" 
+                                                                   t-att-value="score" required="required"/>
+                                                            <label class="form-check-label d-block mt-2" t-att-for="'q%s_s%s' % (question.id, score)">
+                                                                <span class="rating-number rounded-circle d-inline-block border text-center" style="width:35px; height:35px; line-height:33px;">
+                                                                    <t t-esc="score"/>
+                                                                </span>
+                                                            </label>
+                                                        </div>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </t>
+
+                                        <div class="text-center mt-5">
+                                            <button type="submit" id="btn_submit_test" class="btn btn-primary btn-lg px-5 py-3 shadow-sm disabled" disabled="disabled">
+                                                Complete Assessment
+                                            </button>
+                                            <p id="submission_warning" class="text-danger mt-3">Please answer all questions to submit.</p>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="personality_test_success" name="Submission Success">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <div class="container mt-5 py-5">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-6 text-center">
+                            <div class="card shadow border-0 p-5 rounded-4">
+                                <div class="display-1 text-success mb-4">
+                                    <i class="fa fa-check-circle-o"></i>
+                                </div>
+                                <h2>Thank you, <t t-esc="applicant_name"/>!</h2>
+                                <p class="lead text-muted mt-3">Your personality assessment has been successfully submitted and will be reviewed by our HR team as part of your application process.</p>
+                                <div class="mt-5">
+                                    <a href="/" class="btn btn-outline-primary px-4">Return to Homepage</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="personality_test_already_submitted" name="Already Submitted">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <div class="container mt-5 py-5">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-6 text-center">
+                            <div class="card shadow border-0 p-5 rounded-4 bg-light">
+                                <div class="display-1 text-warning mb-4">
+                                    <i class="fa fa-exclamation-triangle"></i>
+                                </div>
+                                <h2>Access Denied</h2>
+                                <p class="lead text-muted mt-3">It seems like the assessment for <t t-esc="applicant_name"/> has already been submitted or the link is no longer active.</p>
+                                <div class="mt-5">
+                                    <a href="/" class="btn btn-primary px-4">Go Back</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

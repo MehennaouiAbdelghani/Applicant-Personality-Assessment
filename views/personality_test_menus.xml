@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root Menu Item in Recruitment -->
+    <menuitem id="menu_personality_test_root"
+              name="Personality Assessment"
+              parent="hr_recruitment.menu_hr_recruitment_root"
+              sequence="50"/>
+
+    <menuitem id="menu_personality_test_results"
+              name="Test Results"
+              parent="menu_personality_test_root"
+              action="personality_test_result_action"
+              sequence="10"/>
+
+    <menuitem id="menu_personality_test_questions"
+              name="Test Questions"
+              parent="menu_personality_test_root"
+              action="personality_test_question_action"
+              sequence="20"
+              groups="hr_recruitment.group_hr_recruitment_manager"/>
+</odoo>

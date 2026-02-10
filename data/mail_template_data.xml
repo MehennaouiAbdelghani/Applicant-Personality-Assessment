@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_template_personality_test_invitation" model="mail.template">
+        <field name="name">Recruitment: Personality Test Invitation</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="subject">Personality Assessment for {{ object.partner_name or object.name }}</field>
+        <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.email_from }}</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+        Dear <t t-out="object.partner_name or object.name"/>,<br/><br/>
+        As part of our recruitment process for the <strong t-out="object.job_id.name"/> position, 
+        we would like to invite you to complete a brief personality assessment.
+        <br/><br/>
+        This test will help us understand your professional traits and how they align with our team.
+        There are no right or wrong answers, so please be as honest as possible.
+        <br/><br/>
+        <div style="margin: 16px 0px 16px 0px;">
+            <a t-att-href="'%s/personality-test/%s' % (object.get_base_url(), object.personality_test_ids[0].token if object.personality_test_ids else 'error')"
+                style="background-color: #875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;">
+                Start Personality Assessment
+            </a>
+        </div>
+        <br/><br/>
+        Thank you for your interest in joining our team!
+        <br/><br/>
+        Best regards,<br/>
+        <t t-out="object.company_id.name"/> HR Team
+    </p>
+</div>
+        </field>
+        <field name="lang">{{ object.partner_id.lang or object.lang_id.code or user.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>

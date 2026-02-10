@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_personality_test_result_officer" model="ir.rule">
+        <field name="name">HR Officer: See all personality tests</field>
+        <field name="model_id" ref="model_personality_test_result"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr_recruitment.group_hr_recruitment_user'))]"/>
+    </record>
+
+    <record id="rule_personality_test_answer_officer" model="ir.rule">
+        <field name="name">HR Officer: See all answers</field>
+        <field name="model_id" ref="model_personality_test_answer"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr_recruitment.group_hr_recruitment_user'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_personality_test_question_mgr,personality.test.question.mgr,model_personality_test_question,hr_recruitment.group_hr_recruitment_manager,1,1,1,1
+access_personality_test_question_user,personality.test.question.user,model_personality_test_question,hr_recruitment.group_hr_recruitment_user,1,0,0,0
+access_personality_test_result_user,personality.test.result.user,model_personality_test_result,hr_recruitment.group_hr_recruitment_user,1,1,1,0
+access_personality_test_result_mgr,personality.test.result.mgr,model_personality_test_result,hr_recruitment.group_hr_recruitment_manager,1,1,1,1
+access_personality_test_answer_user,personality.test.answer.user,model_personality_test_answer,hr_recruitment.group_hr_recruitment_user,1,1,1,0
+access_personality_test_answer_mgr,personality.test.answer.mgr,model_personality_test_answer,hr_recruitment.group_hr_recruitment_manager,1,1,1,1

@@ -1,0 +1,80 @@
+.personality-test-card {
+    border-radius: 1.25rem;
+    overflow: hidden;
+}
+
+.personality-test-card .card-header {
+    background: linear-gradient(135deg, #714B67 0%, #a46db5 100%) !important;
+}
+
+.question-block h5 {
+    font-weight: 600;
+    color: #444;
+    line-height: 1.4;
+}
+
+.rating-number {
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    font-weight: 600;
+    color: #666;
+}
+
+.personality-score-input {
+    display: none;
+}
+
+.form-check-label {
+    cursor: pointer;
+}
+
+.personality-score-input:checked + .form-check-label .rating-number {
+    background-color: #714B67;
+    color: white;
+    border-color: #714B67 !important;
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(113, 75, 103, 0.3);
+}
+
+.rating-number:hover {
+    background-color: #f8f9fa;
+    border-color: #714B67 !important;
+    color: #714B67;
+}
+
+#personality_progress {
+    background-color: #714B67;
+    border-radius: 10px;
+}
+
+.progress {
+    background-color: #e9ecef;
+    border-radius: 10px;
+}
+
+.btn-primary {
+    background-color: #714B67;
+    border-color: #714B67;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: #5d3e55;
+    border-color: #5d3e55;
+}
+
+.question-block.answered {
+    background-color: rgba(113, 75, 103, 0.02);
+    border-color: rgba(113, 75, 103, 0.1) !important;
+}
+
+@media (max-width: 576px) {
+    .rating-group {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    .rating-number {
+        width: 30px !important;
+        height: 30px !important;
+        line-height: 28px !important;
+    }
+}

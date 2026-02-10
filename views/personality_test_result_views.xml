@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="personality_test_result_view_tree" model="ir.ui.view">
+        <field name="name">personality.test.result.view.tree</field>
+        <field name="model">personality.test.result</field>
+        <field name="arch" type="xml">
+            <tree string="Assessment Results" decoration-info="state == 'submitted'" decoration-success="state == 'validated'" decoration-muted="state == 'draft'">
+                <field name="applicant_id"/>
+                <field name="job_id"/>
+                <field name="test_date"/>
+                <field name="overall_score" widget="progressbar"/>
+                <field name="reviewer_id"/>
+                <field name="state" widget="badge" decoration-info="state == 'submitted'" decoration-success="state == 'validated'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="personality_test_result_view_kanban" model="ir.ui.view">
+        <field name="name">personality.test.result.view.kanban</field>
+        <field name="model">personality.test.result</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" sample="1">
+                <field name="id"/>
+                <field name="applicant_id"/>
+                <field name="overall_score"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click shadow-sm border-0 rounded">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title"><field name="applicant_id"/></strong>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_body mt-2">
+                                    <field name="job_id" class="text-muted small d-block mb-1"/>
+                                    <div class="d-flex align-items-center">
+                                        <span class="badge rounded-pill bg-info-light me-2">
+                                            Score: <t t-esc="Math.round(record.overall_score.raw_value)"/>%
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_bottom mt-3">
+                                    <div class="oe_kanban_bottom_left">
+                                        <field name="test_date" widget="date"/>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <field name="reviewer_id" widget="many2one_avatar_user"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="personality_test_result_view_form" model="ir.ui.view">
+        <field name="name">personality.test.result.view.form</field>
+        <field name="model">personality.test.result</field>
+        <field name="arch" type="xml">
+            <form string="Assessment Result">
+                <header>
+                    <button name="action_submit" string="Submit" type="object" invisible="state != 'draft'" class="oe_highlight"/>
+                    <button name="action_review" string="Mark as Reviewed" type="object" invisible="state != 'submitted'" class="oe_highlight"/>
+                    <button name="action_validate" string="Validate" type="object" invisible="state != 'reviewed'" class="oe_highlight" groups="hr_recruitment.group_hr_recruitment_manager"/>
+                    <button name="action_reset" string="Reset to Draft" type="object" invisible="state == 'draft'" groups="hr_recruitment.group_hr_recruitment_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,reviewed,validated"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="applicant_id" class="oe_edit_only"/>
+                        <h1><field name="applicant_id"/></h1>
+                        <h3><field name="job_id" readonly="1"/></h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="test_date" readonly="state != 'draft'"/>
+                            <field name="reviewer_id" readonly="state == 'validated'"/>
+                        </group>
+                        <group>
+                            <field name="token" readonly="1" groups="base.group_no_one"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page name="scores" string="Dimension Scores">
+                            <div class="row mt-4">
+                                <div class="col-6 mb-4">
+                                    <label for="openness_score" style="font-weight: bold;"/>
+                                    <field name="openness_score" widget="gauge" options="{'max_field': 100, 'style': 'width:120px; height: 90px;'}"/>
+                                </div>
+                                <div class="col-6 mb-4">
+                                    <label for="conscientiousness_score" style="font-weight: bold;"/>
+                                    <field name="conscientiousness_score" widget="gauge" options="{'max_field': 100, 'style': 'width:120px; height: 90px;'}"/>
+                                </div>
+                                <div class="col-6 mb-4">
+                                    <label for="extraversion_score" style="font-weight: bold;"/>
+                                    <field name="extraversion_score" widget="gauge" options="{'max_field': 100, 'style': 'width:120px; height: 90px;'}"/>
+                                </div>
+                                <div class="col-6 mb-4">
+                                    <label for="agreeableness_score" style="font-weight: bold;"/>
+                                    <field name="agreeableness_score" widget="gauge" options="{'max_field': 100, 'style': 'width:120px; height: 90px;'}"/>
+                                </div>
+                                <div class="col-6 mb-4">
+                                    <label for="neuroticism_score" style="font-weight: bold;"/>
+                                    <field name="neuroticism_score" widget="gauge" options="{'max_field': 100, 'style': 'width:120px; height: 90px;'}"/>
+                                </div>
+                                <div class="col-6 mb-4">
+                                    <label for="overall_score" style="font-weight: bold; color: #714B67;"/>
+                                    <field name="overall_score" widget="gauge" options="{'max_field': 100, 'style': 'width:150px; height: 110px;'}"/>
+                                </div>
+                            </div>
+                        </page>
+                        <page name="answers" string="Detailed Answers">
+                            <field name="answer_ids" readonly="1">
+                                <tree>
+                                    <field name="question_id"/>
+                                    <field name="score"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="notes" string="Internal Notes">
+                            <field name="notes" placeholder="Add HR assessment comments here..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="personality_test_result_view_graph" model="ir.ui.view">
+        <field name="name">personality.test.result.view.graph</field>
+        <field name="model">personality.test.result</field>
+        <field name="arch" type="xml">
+            <graph string="Personality Analysis" type="bar">
+                <field name="job_id"/>
+                <field name="overall_score" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="personality_test_result_view_pivot" model="ir.ui.view">
+        <field name="name">personality.test.result.view.pivot</field>
+        <field name="model">personality.test.result</field>
+        <field name="arch" type="xml">
+            <pivot string="Assessment Analytics">
+                <field name="job_id" type="row"/>
+                <field name="overall_score" type="measure"/>
+                <field name="openness_score" type="measure"/>
+                <field name="conscientiousness_score" type="measure"/>
+                <field name="extraversion_score" type="measure"/>
+                <field name="agreeableness_score" type="measure"/>
+                <field name="neuroticism_score" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="personality_test_result_action" model="ir.actions.act_window">
+        <field name="name">Assessment Results</field>
+        <field name="res_model">personality.test.result</field>
+        <field name="view_mode">tree,kanban,form,graph,pivot</field>
+        <field name="target">current</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No results found.
+            </p>
+            <p>
+                When applicants complete the personality test, their results will appear here.
+            </p>
+        </field>
+    </record>
+</odoo>

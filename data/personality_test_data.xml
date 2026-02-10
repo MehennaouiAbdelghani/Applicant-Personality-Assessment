@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- EXTRAVERSION (10 Questions) -->
+        <record id="q_ext_1" model="personality.test.question">
+            <field name="name">I am the life of the party.</field>
+            <field name="dimension">extraversion</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="q_ext_2" model="personality.test.question">
+            <field name="name">I don't talk a lot.</field>
+            <field name="dimension">extraversion</field>
+            <field name="sequence">20</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_ext_3" model="personality.test.question">
+            <field name="name">I feel comfortable around people.</field>
+            <field name="dimension">extraversion</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="q_ext_4" model="personality.test.question">
+            <field name="name">I keep in the background.</field>
+            <field name="dimension">extraversion</field>
+            <field name="sequence">40</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_ext_5" model="personality.test.question">
+            <field name="name">I start conversations.</field>
+            <field name="dimension">extraversion</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="q_ext_6" model="personality.test.question">
+            <field name="name">I have little to say.</field>
+            <field name="dimension">extraversion</field>
+            <field name="sequence">60</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_ext_7" model="personality.test.question">
+            <field name="name">I talk to a lot of different people at parties.</field>
+            <field name="dimension">extraversion</field>
+            <field name="sequence">70</field>
+        </record>
+        <record id="q_ext_8" model="personality.test.question">
+            <field name="name">I don't like to draw attention to myself.</field>
+            <field name="dimension">extraversion</field>
+            <field name="sequence">80</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_ext_9" model="personality.test.question">
+            <field name="name">I don't mind being the center of attention.</field>
+            <field name="dimension">extraversion</field>
+            <field name="sequence">90</field>
+        </record>
+        <record id="q_ext_10" model="personality.test.question">
+            <field name="name">I am quiet around strangers.</field>
+            <field name="dimension">extraversion</field>
+            <field name="sequence">100</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+
+        <!-- AGREEABLENESS (10 Questions) -->
+        <record id="q_agr_1" model="personality.test.question">
+            <field name="name">I feel little concern for others.</field>
+            <field name="dimension">agreeableness</field>
+            <field name="sequence">110</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_agr_2" model="personality.test.question">
+            <field name="name">I am interested in people.</field>
+            <field name="dimension">agreeableness</field>
+            <field name="sequence">120</field>
+        </record>
+        <record id="q_agr_3" model="personality.test.question">
+            <field name="name">I insult people.</field>
+            <field name="dimension">agreeableness</field>
+            <field name="sequence">130</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_agr_4" model="personality.test.question">
+            <field name="name">I sympathize with others' feelings.</field>
+            <field name="dimension">agreeableness</field>
+            <field name="sequence">140</field>
+        </record>
+        <record id="q_agr_5" model="personality.test.question">
+            <field name="name">I am not interested in other people's problems.</field>
+            <field name="dimension">agreeableness</field>
+            <field name="sequence">150</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_agr_6" model="personality.test.question">
+            <field name="name">I have a soft heart.</field>
+            <field name="dimension">agreeableness</field>
+            <field name="sequence">160</field>
+        </record>
+        <record id="q_agr_7" model="personality.test.question">
+            <field name="name">I am not really interested in others.</field>
+            <field name="dimension">agreeableness</field>
+            <field name="sequence">170</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_agr_8" model="personality.test.question">
+            <field name="name">I take time out for others.</field>
+            <field name="dimension">agreeableness</field>
+            <field name="sequence">180</field>
+        </record>
+        <record id="q_agr_9" model="personality.test.question">
+            <field name="name">I feel others' emotions.</field>
+            <field name="dimension">agreeableness</field>
+            <field name="sequence">190</field>
+        </record>
+        <record id="q_agr_10" model="personality.test.question">
+            <field name="name">I make people feel at ease.</field>
+            <field name="dimension">agreeableness</field>
+            <field name="sequence">200</field>
+        </record>
+
+        <!-- CONSCIENTIOUSNESS (10 Questions) -->
+        <record id="q_con_1" model="personality.test.question">
+            <field name="name">I am always prepared.</field>
+            <field name="dimension">conscientiousness</field>
+            <field name="sequence">210</field>
+        </record>
+        <record id="q_con_2" model="personality.test.question">
+            <field name="name">I leave my belongings around.</field>
+            <field name="dimension">conscientiousness</field>
+            <field name="sequence">220</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_con_3" model="personality.test.question">
+            <field name="name">I pay attention to details.</field>
+            <field name="dimension">conscientiousness</field>
+            <field name="sequence">230</field>
+        </record>
+        <record id="q_con_4" model="personality.test.question">
+            <field name="name">I make a mess of things.</field>
+            <field name="dimension">conscientiousness</field>
+            <field name="sequence">240</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_con_5" model="personality.test.question">
+            <field name="name">I get chores done immediately.</field>
+            <field name="dimension">conscientiousness</field>
+            <field name="sequence">250</field>
+        </record>
+        <record id="q_con_6" model="personality.test.question">
+            <field name="name">I often forget to put things back in their proper place.</field>
+            <field name="dimension">conscientiousness</field>
+            <field name="sequence">260</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_con_7" model="personality.test.question">
+            <field name="name">I like order.</field>
+            <field name="dimension">conscientiousness</field>
+            <field name="sequence">270</field>
+        </record>
+        <record id="q_con_8" model="personality.test.question">
+            <field name="name">I shirk my duties.</field>
+            <field name="dimension">conscientiousness</field>
+            <field name="sequence">280</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_con_9" model="personality.test.question">
+            <field name="name">I follow a schedule.</field>
+            <field name="dimension">conscientiousness</field>
+            <field name="sequence">290</field>
+        </record>
+        <record id="q_con_10" model="personality.test.question">
+            <field name="name">I am exacting in my work.</field>
+            <field name="dimension">conscientiousness</field>
+            <field name="sequence">300</field>
+        </record>
+
+        <!-- NEUROTICISM (10 Questions) -->
+        <record id="q_neu_1" model="personality.test.question">
+            <field name="name">I am relaxed most of the time.</field>
+            <field name="dimension">neuroticism</field>
+            <field name="sequence">310</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_neu_2" model="personality.test.question">
+            <field name="name">I worry about things.</field>
+            <field name="dimension">neuroticism</field>
+            <field name="sequence">320</field>
+        </record>
+        <record id="q_neu_3" model="personality.test.question">
+            <field name="name">I seldom feel blue.</field>
+            <field name="dimension">neuroticism</field>
+            <field name="sequence">330</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_neu_4" model="personality.test.question">
+            <field name="name">I get upset easily.</field>
+            <field name="dimension">neuroticism</field>
+            <field name="sequence">340</field>
+        </record>
+        <record id="q_neu_5" model="personality.test.question">
+            <field name="name">I have frequent mood swings.</field>
+            <field name="dimension">neuroticism</field>
+            <field name="sequence">350</field>
+        </record>
+        <record id="q_neu_6" model="personality.test.question">
+            <field name="name">I change my mood a lot.</field>
+            <field name="dimension">neuroticism</field>
+            <field name="sequence">360</field>
+        </record>
+        <record id="q_neu_7" model="personality.test.question">
+            <field name="name">I am easily disturbed.</field>
+            <field name="dimension">neuroticism</field>
+            <field name="sequence">370</field>
+        </record>
+        <record id="q_neu_8" model="personality.test.question">
+            <field name="name">I get irritated easily.</field>
+            <field name="dimension">neuroticism</field>
+            <field name="sequence">380</field>
+        </record>
+        <record id="q_neu_9" model="personality.test.question">
+            <field name="name">I often feel blue.</field>
+            <field name="dimension">neuroticism</field>
+            <field name="sequence">390</field>
+        </record>
+        <record id="q_neu_10" model="personality.test.question">
+            <field name="name">I get stressed out easily.</field>
+            <field name="dimension">neuroticism</field>
+            <field name="sequence">400</field>
+        </record>
+
+        <!-- OPENNESS (10 Questions) -->
+        <record id="q_ope_1" model="personality.test.question">
+            <field name="name">I have a rich vocabulary.</field>
+            <field name="dimension">openness</field>
+            <field name="sequence">410</field>
+        </record>
+        <record id="q_ope_2" model="personality.test.question">
+            <field name="name">I have difficulty understanding abstract ideas.</field>
+            <field name="dimension">openness</field>
+            <field name="sequence">420</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_ope_3" model="personality.test.question">
+            <field name="name">I have a vivid imagination.</field>
+            <field name="dimension">openness</field>
+            <field name="sequence">430</field>
+        </record>
+        <record id="q_ope_4" model="personality.test.question">
+            <field name="name">I am not interested in abstract ideas.</field>
+            <field name="dimension">openness</field>
+            <field name="sequence">440</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_ope_5" model="personality.test.question">
+            <field name="name">I spend time reflecting on things.</field>
+            <field name="dimension">openness</field>
+            <field name="sequence">450</field>
+        </record>
+        <record id="q_ope_6" model="personality.test.question">
+            <field name="name">I am full of ideas.</field>
+            <field name="dimension">openness</field>
+            <field name="sequence">460</field>
+        </record>
+        <record id="q_ope_7" model="personality.test.question">
+            <field name="name">I do not have a good imagination.</field>
+            <field name="dimension">openness</field>
+            <field name="sequence">470</field>
+            <field name="reverse_scored" eval="True"/>
+        </record>
+        <record id="q_ope_8" model="personality.test.question">
+            <field name="name">I have excellent ideas.</field>
+            <field name="dimension">openness</field>
+            <field name="sequence">480</field>
+        </record>
+        <record id="q_ope_9" model="personality.test.question">
+            <field name="name">I am quick to understand things.</field>
+            <field name="dimension">openness</field>
+            <field name="sequence">490</field>
+        </record>
+        <record id="q_ope_10" model="personality.test.question">
+            <field name="name">I use difficult words.</field>
+            <field name="dimension">openness</field>
+            <field name="sequence">500</field>
+        </record>
+    </data>
+</odoo>

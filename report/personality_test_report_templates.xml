@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_personality_test_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="text-center mb-5">
+                            <h2 style="color: #714B67;">Personality Assessment Report</h2>
+                            <h4 class="text-muted"><t t-esc="o.applicant_id.partner_name or o.applicant_id.name"/></h4>
+                            <p><strong>Job Position:</strong> <t t-esc="o.job_id.name"/></p>
+                            <p><strong>Test Date:</strong> <span t-field="o.test_date" t-options='{"widget": "date"}'/></p>
+                        </div>
+
+                        <div class="row mb-5">
+                            <div class="col-12">
+                                <h3 class="border-bottom pb-2 mb-4">Overall Personality Profile</h3>
+                                <div class="progress" style="height: 30px;">
+                                    <div class="progress-bar" role="progressbar" 
+                                         t-attf-style="width: {{ o.overall_score }}%; background-color: #714B67; font-size: 16px; font-weight: bold;" 
+                                         t-att-aria-valuenow="o.overall_score" aria-valuemin="0" aria-valuemax="100">
+                                        Overall Score: <t t-esc="int(o.overall_score)"/>%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-5">
+                            <div class="col-12">
+                                <h3 class="border-bottom pb-2 mb-4">Big Five Dimensions</h3>
+                                <table class="table table-bordered">
+                                    <thead class="bg-light">
+                                        <tr>
+                                            <th>Dimension</th>
+                                            <th>Score (0-100)</th>
+                                            <th style="width: 50%;">Visual representation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Openness</strong></td>
+                                            <td class="text-center"><t t-esc="int(o.openness_score)"/>%</td>
+                                            <td>
+                                                <div class="progress" style="height: 10px; margin-top: 5px;">
+                                                    <div class="progress-bar bg-info" role="progressbar" t-attf-style="width: {{ o.openness_score }}%"></div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Conscientiousness</strong></td>
+                                            <td class="text-center"><t t-esc="int(o.conscientiousness_score)"/>%</td>
+                                            <td>
+                                                <div class="progress" style="height: 10px; margin-top: 5px;">
+                                                    <div class="progress-bar bg-success" role="progressbar" t-attf-style="width: {{ o.conscientiousness_score }}%"></div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Extraversion</strong></td>
+                                            <td class="text-center"><t t-esc="int(o.extraversion_score)"/>%</td>
+                                            <td>
+                                                <div class="progress" style="height: 10px; margin-top: 5px;">
+                                                    <div class="progress-bar bg-warning" role="progressbar" t-attf-style="width: {{ o.extraversion_score }}%"></div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Agreeableness</strong></td>
+                                            <td class="text-center"><t t-esc="int(o.agreeableness_score)"/>%</td>
+                                            <td>
+                                                <div class="progress" style="height: 10px; margin-top: 5px;">
+                                                    <div class="progress-bar bg-primary" role="progressbar" t-attf-style="width: {{ o.agreeableness_score }}%"></div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Neuroticism</strong></td>
+                                            <td class="text-center"><t t-esc="int(o.neuroticism_score)"/>%</td>
+                                            <td>
+                                                <div class="progress" style="height: 10px; margin-top: 5px;">
+                                                    <div class="progress-bar bg-danger" role="progressbar" t-attf-style="width: {{ o.neuroticism_score }}%"></div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12">
+                                <h3 class="border-bottom pb-2 mb-4">HR Assessment Notes</h3>
+                                <div class="p-3 border rounded bg-light" style="min-height: 150px;">
+                                    <p t-if="o.notes" t-field="o.notes"/>
+                                    <p t-else="" class="text-muted">No assessment notes recorded yet.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-5 text-end text-muted small">
+                            <p>Reviewed By: <span t-field="o.reviewer_id.name"/></p>
+                            <p>Status: <span t-field="o.state"/></p>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

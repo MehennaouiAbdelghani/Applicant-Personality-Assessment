@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_personality_test" model="ir.actions.report">
+        <field name="name">Personality Test Report</field>
+        <field name="model">personality.test.result</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">website_personality_test.report_personality_test_template</field>
+        <field name="report_file">website_personality_test.report_personality_test_template</field>
+        <field name="print_report_name">'Personality Test - %s' % (object.applicant_id.partner_name or object.applicant_id.name)</field>
+        <field name="binding_model_id" ref="model_personality_test_result"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

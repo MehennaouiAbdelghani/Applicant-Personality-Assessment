@@ -1,0 +1,567 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_personality_test
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-02-09 15:00+0000\n"
+"PO-Revision-Date: 2024-02-09 15:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: website_personality_test
+#: model:ir.model,name:website_personality_test.model_personality_test_question
+msgid "Personality Test Question"
+msgstr "سؤال اختبار الشخصية"
+
+#. module: website_personality_test
+#: model:ir.model,name:website_personality_test.model_personality_test_result
+msgid "Personality Test Result"
+msgstr "نتيجة اختبار الشخصية"
+
+#. module: website_personality_test
+#: model:ir.model,name:website_personality_test.model_personality_test_answer
+msgid "Personality Test Answer"
+msgstr "إجابة اختبار الشخصية"
+
+#. module: website_personality_test
+#: field:personality.test.question,name:0
+msgid "Question"
+msgstr "السؤال"
+
+#. module: website_personality_test
+#: selection:personality.test.question,dimension:0
+msgid "Openness"
+msgstr "الانفتاح"
+
+#. module: website_personality_test
+#: selection:personality.test.question,dimension:0
+msgid "Conscientiousness"
+msgstr "اليقظة وضمير حي"
+
+#. module: website_personality_test
+#: selection:personality.test.question,dimension:0
+msgid "Extraversion"
+msgstr "الانبساط"
+
+#. module: website_personality_test
+#: selection:personality.test.question,dimension:0
+msgid "Agreeableness"
+msgstr "المقبولية والوفاق"
+
+#. module: website_personality_test
+#: selection:personality.test.question,dimension:0
+msgid "Neuroticism"
+msgstr "العصابية"
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_page
+msgid "Personality Assessment"
+msgstr "تقييم الشخصية"
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_page
+msgid "Tell us a bit about yourself,"
+msgstr "أخبرنا قليلاً عن نفسك،"
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_page
+msgid "Please rate each of the following statements based on how much you agree or disagree with them. There are no right or wrong answers—be as honest as possible."
+msgstr "يرجى تقييم كل من العبارات التالية بناءً على مدى موافقتك أو عدم موافقتك عليها. لا توجد إجابات صحيحة أو خاطئة - كن صادقاً قدر الإمكان."
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_page
+msgid "Strongly Disagree"
+msgstr "أعارض بشدة"
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_page
+msgid "Disagree"
+msgstr "أعارض"
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_page
+msgid "Neutral"
+msgstr "محايد"
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_page
+msgid "Agree"
+msgstr "أوافق"
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_page
+msgid "Strongly Agree"
+msgstr "أوافق بشدة"
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_page
+msgid "Complete Assessment"
+msgstr "إكمال التقييم"
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_page
+msgid "Please answer all questions to submit."
+msgstr "يرجى الإجابة على جميع الأسئلة للإرسال."
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_success
+msgid "Thank you,"
+msgstr "شكراً لك،"
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_success
+msgid "Your personality assessment has been successfully submitted and will be reviewed by our HR team as part of your application process."
+msgstr "تم إرسال تقييم شخصيتك بنجاح وسيتم مراجعته من قبل فريق الموارد البشرية لدينا كجزء من عملية طلبك."
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_success
+msgid "Return to Homepage"
+msgstr "العودة إلى الصفحة الرئيسية"
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_already_submitted
+msgid "Access Denied"
+msgstr "تم رفض الوصول"
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_already_submitted
+msgid "It seems like the assessment for"
+msgstr "يبدو أن التقييم الخاص بـ"
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_already_submitted
+msgid "has already been submitted or the link is no longer active."
+msgstr "قد تم إرساله بالفعل أو أن الرابط لم يعد نشطاً."
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_already_submitted
+msgid "Go Back"
+msgstr "العودة"
+
+# Timer related strings
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_page
+msgid "Time Remaining:"
+msgstr "الوقت المتبقي:"
+
+#. module: website_personality_test
+#: template:website_personality_test.personality_test_page
+msgid "Progress"
+msgstr "التقدم"
+
+# Results Interface (Backend)
+#. module: website_personality_test
+#: model:ir.actions.act_window,name:website_personality_test.personality_test_result_action
+#: model:ir.ui.menu,name:website_personality_test.menu_personality_test_results
+msgid "Assessment Results"
+msgstr "نتائج التقييم"
+
+#. module: website_personality_test
+#: view:personality.test.result:0
+msgid "Dimension Scores"
+msgstr "درجات الأبعاد"
+
+#. module: website_personality_test
+#: view:personality.test.result:0
+msgid "Detailed Answers"
+msgstr "الإجابات المفصلة"
+
+#. module: website_personality_test
+#: view:personality.test.result:0
+msgid "Internal Notes"
+msgstr "ملاحظات داخلية"
+
+#. module: website_personality_test
+#: field:personality.test.result,applicant_id:0
+msgid "Applicant"
+msgstr "المتقدم"
+
+#. module: website_personality_test
+#: field:personality.test.result,job_id:0
+msgid "Job Position"
+msgstr "الوظيفة"
+
+#. module: website_personality_test
+#: field:personality.test.result,test_date:0
+msgid "Test Date"
+msgstr "تاريخ الاختبار"
+
+#. module: website_personality_test
+#: field:personality.test.result,overall_score:0
+msgid "Overall Score"
+msgstr "النتيجة الإجمالية"
+
+#. module: website_personality_test
+#: field:personality.test.result,reviewer_id:0
+msgid "Reviewer"
+msgstr "المراجع"
+
+#. module: website_personality_test
+#: field:personality.test.result,state:0
+msgid "Status"
+msgstr "الحالة"
+
+#. module: website_personality_test
+#: field:personality.test.result,notes:0
+msgid "Notes"
+msgstr "ملاحظات"
+
+#. module: website_personality_test
+#: selection:personality.test.result,state:0
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: website_personality_test
+#: selection:personality.test.result,state:0
+msgid "Submitted"
+msgstr "تم الإرسال"
+
+#. module: website_personality_test
+#: selection:personality.test.result,state:0
+msgid "Reviewed"
+msgstr "تمت المراجعة"
+
+#. module: website_personality_test
+#: selection:personality.test.result,state:0
+msgid "Validated"
+msgstr "تم التصديق"
+
+#. module: website_personality_test
+#: button:personality.test.result:0
+msgid "Mark as Reviewed"
+msgstr "تحديد كمراجع"
+
+#. module: website_personality_test
+#: button:personality.test.result:0
+msgid "Validate"
+msgstr "تصديق"
+
+#. module: website_personality_test
+#: button:personality.test.result:0
+msgid "Reset to Draft"
+msgstr "إعادة للمسودة"
+
+#. module: website_personality_test
+#: button:personality.test.result:0
+msgid "Submit"
+msgstr "إرسال"
+
+# Report strings
+#. module: website_personality_test
+#: template:website_personality_test.report_personality_test_template
+msgid "Personality Assessment Report"
+msgstr "تقرير تقييم الشخصية"
+
+#. module: website_personality_test
+#: template:website_personality_test.report_personality_test_template
+msgid "Overall Personality Profile"
+msgstr "ملف الشخصية العام"
+
+#. module: website_personality_test
+#: template:website_personality_test.report_personality_test_template
+msgid "Big Five Dimensions"
+msgstr "أبعاد العوامل الخمسة الكبرى"
+
+#. module: website_personality_test
+#: template:website_personality_test.report_personality_test_template
+msgid "Dimension"
+msgstr "البعد"
+
+#. module: website_personality_test
+#: template:website_personality_test.report_personality_test_template
+msgid "Score (0-100)"
+msgstr "الدرجة (0-100)"
+
+#. module: website_personality_test
+#: template:website_personality_test.report_personality_test_template
+msgid "Visual representation"
+msgstr "التمثيل المرئي"
+
+#. module: website_personality_test
+#: template:website_personality_test.report_personality_test_template
+msgid "HR Assessment Notes"
+msgstr "ملاحظات تقييم الموارد البشرية"
+
+#. module: website_personality_test
+#: template:website_personality_test.report_personality_test_template
+msgid "Reviewed By:"
+msgstr "تمت المراجعة بواسطة:"
+
+#. module: website_personality_test
+#: template:website_personality_test.report_personality_test_template
+msgid "No assessment notes recorded yet."
+msgstr "لا توجد ملاحظات تقييم مسجلة بعد."
+
+# Questions
+# EXTRAVERSION
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ext_1
+msgid "I am the life of the party."
+msgstr "أكون الشخص الذي يضفي الحيوية على التجمعات."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ext_2
+msgid "I don't talk a lot."
+msgstr "أنا لا أتكلم كثيراً."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ext_3
+msgid "I feel comfortable around people."
+msgstr "أشعر بالراحة مع الناس."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ext_4
+msgid "I keep in the background."
+msgstr "أبقى في الخلفية."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ext_5
+msgid "I start conversations."
+msgstr "أنا أبدأ المحادثات."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ext_6
+msgid "I have little to say."
+msgstr "ليس لدي الكثير لأقوله."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ext_7
+msgid "I talk to a lot of different people at parties."
+msgstr "أتحدث إلى الكثير من الأشخاص المختلفين في التجمعات."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ext_8
+msgid "I don't like to draw attention to myself."
+msgstr "لا أحب جذب الانتباه لنفسي."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ext_9
+msgid "I don't mind being the center of attention."
+msgstr "لا أمانع أن أكون مركز الاهتمام."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ext_10
+msgid "I am quiet around strangers."
+msgstr "أنا هادئ حول الغرباء."
+
+# AGREEABLENESS
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_agr_1
+msgid "I feel little concern for others."
+msgstr "أشعر بقليل من الاهتمام تجاه الآخرين."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_agr_2
+msgid "I am interested in people."
+msgstr "أنا مهتم بالناس."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_agr_3
+msgid "I insult people."
+msgstr "أنا أهين الناس."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_agr_4
+msgid "I sympathize with others' feelings."
+msgstr "أتعاطف مع مشاعر الآخرين."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_agr_5
+msgid "I am not interested in other people's problems."
+msgstr "لست مهتماً بمشاكل الآخرين."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_agr_6
+msgid "I have a soft heart."
+msgstr "لدي قلب طيب."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_agr_7
+msgid "I am not really interested in others."
+msgstr "لست مهتماً حقاً بالآخرين."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_agr_8
+msgid "I take time out for others."
+msgstr "أخصص وقتاً للآخرين."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_agr_9
+msgid "I feel others' emotions."
+msgstr "أشعر بعواطف الآخرين."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_agr_10
+msgid "I make people feel at ease."
+msgstr "أجعل الناس يشعرون بالراحة."
+
+# CONSCIENTIOUSNESS
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_con_1
+msgid "I am always prepared."
+msgstr "أنا مستعد دائماً."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_con_2
+msgid "I leave my belongings around."
+msgstr "أترك أغراضي مبعثرة."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_con_3
+msgid "I pay attention to details."
+msgstr "أهتم بالتفاصيل."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_con_4
+msgid "I make a mess of things."
+msgstr "أجعل الأمور فوضوية."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_con_5
+msgid "I get chores done immediately."
+msgstr "أنجز المهام والواجبات فوراً."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_con_6
+msgid "I often forget to put things back in their proper place."
+msgstr "غالباً ما أنسى إعادة الأشياء إلى مكانها الصحيح."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_con_7
+msgid "I like order."
+msgstr "أحب النظام."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_con_8
+msgid "I shirk my duties."
+msgstr "أتهرب من واجباتي."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_con_9
+msgid "I follow a schedule."
+msgstr "أتبع جدولاً زمنياً."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_con_10
+msgid "I am exacting in my work."
+msgstr "أنا دقيق جداً في عملي."
+
+# NEUROTICISM
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_neu_1
+msgid "I am relaxed most of the time."
+msgstr "أنا مسترخٍ معظم الوقت."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_neu_2
+msgid "I worry about things."
+msgstr "أقلق بشأن الأشياء."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_neu_3
+msgid "I seldom feel blue."
+msgstr "نادراً ما أشعر بالحزن."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_neu_4
+msgid "I get upset easily."
+msgstr "أغضب بسهولة."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_neu_5
+msgid "I have frequent mood swings."
+msgstr "أعاني من تقلبات مزاجية متكررة."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_neu_6
+msgid "I change my mood a lot."
+msgstr "أغير مزاجي كثيراً."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_neu_7
+msgid "I am easily disturbed."
+msgstr "أرتبك بسهولة."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_neu_8
+msgid "I get irritated easily."
+msgstr "أشعر بالانزعاج بسهولة."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_neu_9
+msgid "I often feel blue."
+msgstr "غالباً ما أشعر بالحزن."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_neu_10
+msgid "I get stressed out easily."
+msgstr "أتعرض للتوتر بسهولة."
+
+# OPENNESS
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ope_1
+msgid "I have a rich vocabulary."
+msgstr "لدي حصيلة لغوية غنية."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ope_2
+msgid "I have difficulty understanding abstract ideas."
+msgstr "أجد صعوبة في فهم الأفكار المجردة."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ope_3
+msgid "I have a vivid imagination."
+msgstr "لدي خيال واسع."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ope_4
+msgid "I am not interested in abstract ideas."
+msgstr "لست مهتماً بالأفكار المجردة."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ope_5
+msgid "I spend time reflecting on things."
+msgstr "أقضي وقتاً في التأمل في الأشياء."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ope_6
+msgid "I am full of ideas."
+msgstr "أنا مليء بالأفكار."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ope_7
+msgid "I do not have a good imagination."
+msgstr "ليس لدي خيال جيد."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ope_8
+msgid "I have excellent ideas."
+msgstr "لدي أفكار ممتازة."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ope_9
+msgid "I am quick to understand things."
+msgstr "أنا سريع الفهم."
+
+#. module: website_personality_test
+#: model:personality.test.question,name:website_personality_test.q_ope_10
+msgid "I use difficult words."
+msgstr "أستخدم كلمات صعبة."
+
+# Menus
+#. module: website_personality_test
+#: model:ir.ui.menu,name:website_personality_test.menu_personality_test_root
+msgid "Personality Assessment"
+msgstr "تقييم الشخصية"
+
+#. module: website_personality_test
+#: model:ir.ui.menu,name:website_personality_test.menu_personality_test_questions
+msgid "Test Questions"
+msgstr "أسئلة الاختبار"
